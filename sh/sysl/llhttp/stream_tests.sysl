@@ -43,7 +43,7 @@ private steps(l: &Log) -> string
     for i in 0..<l.order.len()
         if i > 0 then out += ", "
 
-        out += l.order.at(i)
+        out += l.order[i]
 
     out
 

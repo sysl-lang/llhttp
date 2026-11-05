@@ -24,7 +24,7 @@ end Caught
 
 private caught() -> &Caught = Caught(buf(), "", "", false, 0, buf())
 
-private first(c: &Caught) -> string = if c.seen.is_empty() then "" else c.seen.at(0)
+private first(c: &Caught) -> string = if c.seen.is_empty() then "" else c.seen[0]
 
 @test("a whole request reaches the callback with its parts assembled")
 a_whole_request()
@@ -67,15 +67,15 @@ headers_match_without_case()
 
         val all = req.header_all("SET-COOKIE")
 
-        for i in 0..<all.len() do c.cookies.push(all.at(i)))
+        for i in 0..<all.len() do c.cookies.push(all[i]))
 
     r.feed(("GET / HTTP/1.1\r\nHOST: e.com\r\nSet-Cookie: a=1\r\nset-cookie: b=2\r\n\r\n")
         .bytes).expect("fed")
 
     assert_eq(c.last_host, "e.com", "a lowercase lookup found an uppercase header")
     assert_eq(c.cookies.len(), 2, "both cookies were kept")
-    assert_eq(c.cookies.at(0), "a=1")
-    assert_eq(c.cookies.at(1), "b=2")
+    assert_eq(c.cookies[0], "a=1")
+    assert_eq(c.cookies[1], "b=2")
 
 @test("two pipelined requests are two calls")
 two_requests_on_one_connection()
@@ -86,8 +86,8 @@ two_requests_on_one_connection()
             "GET /two HTTP/1.1\r\nHost: e.com\r\n\r\n").bytes).expect("fed")
 
     assert_eq(c.seen.len(), 2)
-    assert_eq(c.seen.at(0), "GET /one")
-    assert_eq(c.seen.at(1), "GET /two")
+    assert_eq(c.seen[0], "GET /one")
+    assert_eq(c.seen[1], "GET /two")
 
 @test("a chunked body is assembled, and its trailers are headers")
 a_chunked_request_with_trailers()

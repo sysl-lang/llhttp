@@ -534,7 +534,7 @@ private assembly() -> &Assembly = Assembly("", buf(), buf(), buf(), buf(), false
 
 private first_named(headers: Buf[Header], name: string) -> Option[string]
     for i in 0..<headers.len()
-        val h = headers.at(i)
+        val h = headers[i]
 
         if same_name(h.name, name) then return Some(h.value)
 
@@ -544,7 +544,7 @@ private all_named(headers: Buf[Header], name: string) -> Buf[string]
     var out: Buf[string] = buf()
 
     for i in 0..<headers.len()
-        val h = headers.at(i)
+        val h = headers[i]
 
         if same_name(h.name, name) then out.push(h.value)
 

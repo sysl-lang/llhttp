@@ -22,7 +22,7 @@ private struct Log
         for i in 0..<self.lines.len()
             if i > 0 then out += "|"
 
-            out += self.lines.at(i)
+            out += self.lines[i]
 
         out
 end Log
