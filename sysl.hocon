@@ -13,7 +13,7 @@
 
 package {
   name    = "llhttp"
-  version = "0.2.5"
+  version = "0.2.6"
 
   // **The compiler this was written against.** The raw-form imports (`sysl.raw.ptr_cast`) and
   // `.to_string()` need 0.6.0.

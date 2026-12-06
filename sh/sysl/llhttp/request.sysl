@@ -166,9 +166,8 @@ struct Requests
 
         // A limit refused during the parse paused it, so llhttp reports a pause rather than a
         // failure -- which is exactly right for llhttp and not what the caller asked about.
-        self.refusal match
+        self.refusal.take() match
             Some(r) ->
-                self.refusal = None
                 self.in_head = false
                 self.in_message = false
                 return Err(r)
@@ -360,9 +359,8 @@ struct Stream
 
         // A limit refused during the parse paused it, so llhttp reports a pause rather than a
         // failure -- which is exactly right for llhttp and not what the caller asked about.
-        self.refusal match
+        self.refusal.take() match
             Some(r) ->
-                self.refusal = None
                 return Err(r)
             None -> ()
 
