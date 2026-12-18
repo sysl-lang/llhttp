@@ -3,7 +3,7 @@
 // This is the block a consumer writes to reach this package:
 //
 //     dependencies {
-//       llhttp { git = "github.com/sysl-lang/llhttp", version = "0.2.4" }
+//       llhttp { git = "github.com/sysl-lang/llhttp", version = "0.2.7" }
 //     }
 //
 // **Nothing has to be installed.** llhttp is three C files and a header, all vendored here, so
@@ -13,11 +13,11 @@
 
 package {
   name    = "llhttp"
-  version = "0.2.6"
+  version = "0.2.7"
 
   // **The compiler this was written against.** The raw-form imports (`sysl.raw.ptr_cast`) and
   // `.to_string()` need 0.6.0.
-  sysl = "0.9.0"
+  sysl = "0.21.0"
 }
 
 // **`heap`, because a parser is a `&Parser`.** llhttp hands a callback the parser it was given and

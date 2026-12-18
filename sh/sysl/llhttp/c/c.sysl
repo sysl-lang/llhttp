@@ -45,19 +45,19 @@ opaque struct Parser
 struct Settings
     on_message_begin: *extern(*Parser) -> i32
 
-    on_protocol:             *extern(*Parser, *u8, usize) -> i32
-    on_url:                  *extern(*Parser, *u8, usize) -> i32
-    on_status:               *extern(*Parser, *u8, usize) -> i32
-    on_method:               *extern(*Parser, *u8, usize) -> i32
-    on_version:              *extern(*Parser, *u8, usize) -> i32
-    on_header_field:         *extern(*Parser, *u8, usize) -> i32
-    on_header_value:         *extern(*Parser, *u8, usize) -> i32
-    on_chunk_extension_name:  *extern(*Parser, *u8, usize) -> i32
-    on_chunk_extension_value: *extern(*Parser, *u8, usize) -> i32
+    on_protocol:             *extern(*Parser, *const u8, usize) -> i32
+    on_url:                  *extern(*Parser, *const u8, usize) -> i32
+    on_status:               *extern(*Parser, *const u8, usize) -> i32
+    on_method:               *extern(*Parser, *const u8, usize) -> i32
+    on_version:              *extern(*Parser, *const u8, usize) -> i32
+    on_header_field:         *extern(*Parser, *const u8, usize) -> i32
+    on_header_value:         *extern(*Parser, *const u8, usize) -> i32
+    on_chunk_extension_name:  *extern(*Parser, *const u8, usize) -> i32
+    on_chunk_extension_value: *extern(*Parser, *const u8, usize) -> i32
 
     on_headers_complete: *extern(*Parser) -> i32
 
-    on_body: *extern(*Parser, *u8, usize) -> i32
+    on_body: *extern(*Parser, *const u8, usize) -> i32
 
     on_message_complete:              *extern(*Parser) -> i32
     on_protocol_complete:             *extern(*Parser) -> i32
@@ -84,7 +84,7 @@ extern "llhttp_init" init(p: *Parser, ty: u8, settings: *Settings)
 extern "llhttp_reset" reset(p: *Parser)
 extern "llhttp_settings_init" settings_init(s: *Settings)
 
-extern "llhttp_execute" execute(p: *Parser, data: *u8, len: usize) -> i32
+extern "llhttp_execute" execute(p: *Parser, data: *const u8, len: usize) -> i32
 extern "llhttp_finish" finish(p: *Parser) -> i32
 
 extern "llhttp_get_type" get_type(p: *Parser) -> u8
@@ -94,16 +94,16 @@ extern "llhttp_get_method" get_method(p: *Parser) -> u8
 extern "llhttp_get_status_code" get_status_code(p: *Parser) -> i32
 extern "llhttp_get_upgrade" get_upgrade(p: *Parser) -> u8
 
-extern "llhttp_message_needs_eof" message_needs_eof(p: *Parser) -> i32
-extern "llhttp_should_keep_alive" should_keep_alive(p: *Parser) -> i32
+extern "llhttp_message_needs_eof" message_needs_eof(p: *const Parser) -> i32
+extern "llhttp_should_keep_alive" should_keep_alive(p: *const Parser) -> i32
 
 extern "llhttp_pause" pause(p: *Parser)
 extern "llhttp_resume" resume(p: *Parser)
 extern "llhttp_resume_after_upgrade" resume_after_upgrade(p: *Parser)
 
-extern "llhttp_get_errno" get_errno(p: *Parser) -> i32
-extern "llhttp_get_error_reason" get_error_reason(p: *Parser) -> *u8
-extern "llhttp_get_error_pos" get_error_pos(p: *Parser) -> *u8
+extern "llhttp_get_errno" get_errno(p: *const Parser) -> i32
+extern "llhttp_get_error_reason" get_error_reason(p: *const Parser) -> *u8
+extern "llhttp_get_error_pos" get_error_pos(p: *const Parser) -> *u8
 
 extern "llhttp_errno_name" errno_name(err: i32) -> *u8
 extern "llhttp_method_name" method_name(method: u8) -> *u8

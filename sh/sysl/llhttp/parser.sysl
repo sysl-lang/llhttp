@@ -264,18 +264,18 @@ private fire(p: *c.Parser, e: Event) -> i32
 
 private ev_message_begin(p: *c.Parser) -> i32 = fire(p, MessageBegin)
 
-private ev_protocol(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Protocol(at[0..<n]))
-private ev_url(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Url(at[0..<n]))
-private ev_status(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Status(at[0..<n]))
-private ev_method(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Method(at[0..<n]))
-private ev_version(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Version(at[0..<n]))
-private ev_header_field(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, HeaderField(at[0..<n]))
-private ev_header_value(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, HeaderValue(at[0..<n]))
+private ev_protocol(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Protocol(at[0..<n]))
+private ev_url(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Url(at[0..<n]))
+private ev_status(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Status(at[0..<n]))
+private ev_method(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Method(at[0..<n]))
+private ev_version(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Version(at[0..<n]))
+private ev_header_field(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, HeaderField(at[0..<n]))
+private ev_header_value(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, HeaderValue(at[0..<n]))
 
-private ev_chunk_ext_name(p: *c.Parser, at: *u8, n: usize) -> i32 =
+private ev_chunk_ext_name(p: *c.Parser, at: *const u8, n: usize) -> i32 =
     fire(p, ChunkExtensionName(at[0..<n]))
 
-private ev_chunk_ext_value(p: *c.Parser, at: *u8, n: usize) -> i32 =
+private ev_chunk_ext_value(p: *c.Parser, at: *const u8, n: usize) -> i32 =
     fire(p, ChunkExtensionValue(at[0..<n]))
 
 // The one callback whose return value says more than "carry on". A pause wins over a skip, since a
@@ -291,7 +291,7 @@ private ev_headers_complete(p: *c.Parser) -> i32
     else if s.skip then 1
     else 0
 
-private ev_body(p: *c.Parser, at: *u8, n: usize) -> i32 = fire(p, Body(at[0..<n]))
+private ev_body(p: *c.Parser, at: *const u8, n: usize) -> i32 = fire(p, Body(at[0..<n]))
 
 private ev_message_complete(p: *c.Parser) -> i32 = fire(p, MessageComplete)
 private ev_protocol_complete(p: *c.Parser) -> i32 = fire(p, ProtocolComplete)
