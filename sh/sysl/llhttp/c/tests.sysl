@@ -1,6 +1,8 @@
 module sh.sysl.llhttp.c
 @tests
 
+import sysl.text.from_cstring
+
 // The survey's questions, asked of the real compiler.
 //
 // Every number below was measured with a C program compiled against the vendored header before it
@@ -59,3 +61,17 @@ enum_constants_are_read()
     assert_eq(PAUSED, 21)
     assert_eq(PAUSED_UPGRADE, 22)
 end enum_constants_are_read
+
+// -- The name functions' constness -------------------------------------------------------------
+
+// The header returns `const char*` from each of these, so each is a `*const u8` and feeds
+// `from_cstring` directly; `*u8` would be refused there.
+@test("the name functions return const C strings")
+name_functions_return_const_strings()
+    val method: *const u8 = method_name(1)
+    val errno: *const u8 = errno_name(PAUSED)
+    val status: *const u8 = status_name(404)
+    assert_eq(from_cstring(method).unwrap(), "GET")
+    assert_eq(from_cstring(errno).unwrap(), "HPE_PAUSED")
+    assert_eq(from_cstring(status).unwrap(), "NOT_FOUND")
+end name_functions_return_const_strings

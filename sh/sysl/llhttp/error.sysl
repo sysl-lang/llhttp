@@ -66,4 +66,4 @@ impl Display for Fault
 impl Eq for Fault
     eq(self, rhs: Fault) -> bool = self.code == rhs.code && self.at == rhs.at
 
-private[llhttp] cstr(p: *u8, fallback: string) -> string = from_cstring(p).unwrap_or(fallback)
+private[llhttp] cstr(p: *const u8, fallback: string) -> string = from_cstring(p).unwrap_or(fallback)

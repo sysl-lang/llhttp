@@ -102,12 +102,12 @@ extern "llhttp_resume" resume(p: *Parser)
 extern "llhttp_resume_after_upgrade" resume_after_upgrade(p: *Parser)
 
 extern "llhttp_get_errno" get_errno(p: *const Parser) -> i32
-extern "llhttp_get_error_reason" get_error_reason(p: *const Parser) -> *u8
-extern "llhttp_get_error_pos" get_error_pos(p: *const Parser) -> *u8
+extern "llhttp_get_error_reason" get_error_reason(p: *const Parser) -> *const u8
+extern "llhttp_get_error_pos" get_error_pos(p: *const Parser) -> *const u8
 
-extern "llhttp_errno_name" errno_name(err: i32) -> *u8
-extern "llhttp_method_name" method_name(method: u8) -> *u8
-extern "llhttp_status_name" status_name(status: i32) -> *u8
+extern "llhttp_errno_name" errno_name(err: i32) -> *const u8
+extern "llhttp_method_name" method_name(method: u8) -> *const u8
+extern "llhttp_status_name" status_name(status: i32) -> *const u8
 
 // The lenient switches. Each one turns off a check the standard requires, and each one is a hole
 // somebody can drive a request through -- the module above says which, one by one.
